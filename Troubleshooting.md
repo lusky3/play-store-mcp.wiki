@@ -46,10 +46,6 @@ The service account doesn't have the required permissions in Google Play Console
 
 ## API Errors
 
-### "Could not detect package manager for file: pyproject.toml"
-
-This is a CI/build error, not a runtime error. It occurs when Snyk tries to scan the project. See the project's CI configuration for details.
-
 ### "Package name not found"
 
 The app doesn't exist in Play Console, or the service account doesn't have access to it.
