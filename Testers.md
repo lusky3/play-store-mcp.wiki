@@ -2,7 +2,7 @@
 
 Tools for managing tester access on testing tracks.
 
-Testers can be individual email addresses or Google Group emails. They apply to the `internal`, `alpha`, and `beta` tracks.
+Testers are managed by Google Group only — the Play Developer API's testers resource accepts Google Group emails, not individual tester email addresses. They apply to the `internal`, `alpha`, and `beta` tracks.
 
 ---
 
@@ -21,7 +21,7 @@ Get the current list of testers for a specific testing track.
 
 Returns:
 - `track` — Track name
-- `tester_emails` — List of tester email addresses
+- `google_groups` — List of Google Group email addresses
 
 ### Example
 
@@ -41,7 +41,7 @@ Update the tester list for a testing track. This replaces the existing tester li
 |---|---|---|---|
 | `package_name` | string | Yes | App package name |
 | `track` | string | Yes | Track name: `internal`, `alpha`, or `beta` |
-| `tester_emails` | list[string] | Yes | Email addresses or Google Group emails |
+| `google_groups` | list[string] | Yes | Google Group email addresses |
 
 ### Example
 
@@ -49,16 +49,15 @@ Update the tester list for a testing track. This replaces the existing tester li
 update_testers(
     package_name="com.example.myapp",
     track="beta",
-    tester_emails=[
-        "tester1@example.com",
-        "tester2@example.com",
-        "beta-testers@googlegroups.com"
+    google_groups=[
+        "beta-testers@googlegroups.com",
+        "qa-team@googlegroups.com"
     ]
 )
 ```
 
 ### Notes
 
-- This replaces the entire tester list — include all testers you want to keep
-- Google Group emails give access to all members of the group
+- This replaces the entire tester list — include all groups you want to keep
+- Each Google Group email gives access to all members of that group
 - Testers receive an email invitation to join the testing program

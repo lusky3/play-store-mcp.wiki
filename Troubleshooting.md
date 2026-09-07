@@ -82,20 +82,7 @@ Transient Google API errors. The server retries automatically. If persistent:
 
 ## Additional Tools
 
-### get_order
-
-Get detailed order/transaction information.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `package_name` | string | Yes | App package name |
-| `order_id` | string | Yes | Order ID to retrieve |
-
-```
-get_order("com.example.myapp", order_id="GPA.1234-5678-9012")
-```
-
-Returns: `order_id`, `product_id`, `purchase_time`, `purchase_state`, `purchase_token`, `quantity`
+Order lookups, purchase management, and subscription actions are covered on the [Orders & Purchases](Orders-and-Purchases) page.
 
 ### get_expansion_file
 
