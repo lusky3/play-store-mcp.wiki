@@ -13,6 +13,8 @@ An MCP (Model Context Protocol) server that connects to the Google Play Develope
 - [Subscriptions & In-App Products](Subscriptions-and-In-App-Products) — Monetization management
 - [Orders & Purchases](Orders-and-Purchases) — Order lookups, purchase acknowledgement, refunds, and external transactions
 - [Testers](Testers) — Manage testing track access
+- [Account & App Management](Account-and-App-Management) — Users, grants, data safety, app recovery, device tier configs
+- [Uploads & Downloads](Uploads-and-Downloads) — Upload APKs/bundles/images and download build artifacts
 - [Batch Operations](Batch-Operations) — Deploy to multiple tracks at once
 - [Validation](Validation) — Validate inputs before API calls
 - [Troubleshooting](Troubleshooting) — Common errors and solutions
