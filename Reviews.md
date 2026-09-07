@@ -72,3 +72,27 @@ reply_to_review(
 - Address the user's specific concern
 - Mention if a fix is available in a newer version
 - The service account needs "Reply to reviews" permission in Play Console
+
+---
+
+## get_review
+
+Get a single user review by its ID.
+
+### Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `package_name` | string | Yes | — | App package name |
+| `review_id` | string | Yes | — | Review ID (from `get_reviews`) |
+| `translation_language` | string | No | `null` | Optional language to translate the review to |
+
+### Response
+
+Returns the review with rating, text, and any developer reply — same shape as an item from [`get_reviews`](#get_reviews).
+
+### Example
+
+```
+get_review("com.example.myapp", review_id="abc123")
+```
