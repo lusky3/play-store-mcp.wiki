@@ -69,6 +69,10 @@ Most MCP clients use the same configuration format:
 | `PLAY_STORE_MCP_ADMIN_TOKEN` | Bearer token required to call the `/credentials` management endpoint from a non-localhost peer (e.g. behind a reverse proxy). Without it, `/credentials` only accepts loopback requests | No | — |
 | `CODE_MODE` | Enable [FastMCP code-mode](https://gofastmcp.com) (tools are called via generated code instead of individual tool-calls). Set to `0`/`false`/`no`/`off` to disable | No | on (default-enabled) |
 
+### Read-Only Mode
+
+Set `PLAY_STORE_MCP_READ_ONLY` to `1`, `true`, `yes`, or `on` to disable every write tool (publishing, deploying, deleting, updating) while keeping all read/list/get tools available. Useful for a client that should only inspect an app's state and never modify it.
+
 ### The `/credentials` endpoint
 
 When running with `streamable-http` transport, `POST /credentials` lets a local client push Google Play service-account credentials at runtime instead of setting `GOOGLE_APPLICATION_CREDENTIALS` at startup. Accepts a JSON body with one of `credentials` (object or JSON string) or `credentials_base64` (base64-encoded JSON string). It's a management endpoint: restricted to loopback peers unless `PLAY_STORE_MCP_ADMIN_TOKEN` is set, in which case a matching `Authorization: Bearer <token>` header is required instead.
