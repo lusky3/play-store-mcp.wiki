@@ -14,6 +14,7 @@ List all subscription products for an app.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `package_name` | string | Yes | App package name |
+| `include_regional_prices` | boolean | No | Include each base plan's full `regionalConfigs` price table (default: `false`) |
 
 ### Response
 
@@ -23,10 +24,13 @@ Each subscription includes:
 - `status` — Subscription status
 - `base_plans` — List of base plan definitions
 
+By default each base plan carries a `regionalConfigCount` instead of the per-region price table, because the full table made a response for an app with several subscriptions tens of kilobytes long. Pass `include_regional_prices=True` to get the `regionalConfigs` table back.
+
 ### Example
 
 ```
 list_subscriptions("com.example.myapp")
+list_subscriptions("com.example.myapp", include_regional_prices=True)
 ```
 
 ---
